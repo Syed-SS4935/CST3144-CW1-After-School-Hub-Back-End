@@ -11,6 +11,22 @@ app.use((req, res, next) => {
     next();
 });
 
+// Enable CORS so the frontend can make requests from Render
+app.use((req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,OPTIONS,POST,PUT,DELETE');
+    res.setHeader('Access-Control-Allow-Headers', 'Origin, Accept, X-Requested-With, Content-Type');
+
+    if (req.method === 'OPTIONS') {
+        return res.sendStatus(200);
+    }
+
+    next();
+});
+
+// Parse JSON request bodies
+app.use(express.json());
+
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
     res.send('Backend is running');
