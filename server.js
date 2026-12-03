@@ -42,6 +42,17 @@ app.use('/images', (req, res) => {
     res.status(404).send('Image not found');
 });
 
+// GET route that returns all lessons as JSON
+app.get('/lessons', async (req, res) => {
+    try {
+        const lessons = await db.collection('lessons').find({}).toArray();
+        res.json(lessons);
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error fetching lessons');
+    }
+});
+
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
     res.send('Backend is running');
