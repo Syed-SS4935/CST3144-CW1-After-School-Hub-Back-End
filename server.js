@@ -42,14 +42,41 @@ app.use('/images', (req, res) => {
     res.status(404).send('Image not found');
 });
 
+// Lesson data synced from frontend lessons.js (all fields: id, title, subject, space, etc.)
+const lessons = require('./lessons');
+
 // GET route that returns all lessons as JSON
 app.get('/lessons', async (req, res) => {
     try {
-        const lessons = await db.collection('lessons').find({}).toArray();
-        res.json(lessons);
+        const lessonsList = await db.collection('lessons').find({}).toArray();
+        res.json(lessonsList);
     } catch (e) {
         console.error(e);
         res.status(500).send('Error fetching lessons');
+    }
+});
+
+// PUT route to update any attribute of a lesson by ID
+app.put('/lessons/:id', async (req, res) => {
+    try {
+        const lessonId = parseInt(req.params.id);
+        if (isNaN(lessonId)) {
+            return res.status(400).send('Invalid lesson ID');
+        }
+
+        const result = await db.collection('lessons').updateOne(
+            { id: lessonId },
+            { $set: req.body }
+        );
+
+        if (result.matchedCount === 0) {
+            return res.status(404).send('Lesson not found');
+        }
+
+        res.json({ msg: 'success', modifiedCount: result.modifiedCount });
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error updating lesson');
     }
 });
 
@@ -64,6 +91,16 @@ async function startServer() {
         await client.connect();
         console.log('Connected successfully to MongoDB');
         db = client.db('webstore');
+
+        // Sync lessons with frontend data (upsert by id — updates existing, inserts if missing)
+        for (const lesson of lessons) {
+            await db.collection('lessons').updateOne(
+                { id: lesson.id },
+                { $set: lesson },
+                { upsert: true }
+            );
+        }
+        console.log(`Synced ${lessons.length} lessons`);
 
         app.listen(PORT, () => {
             console.log(`Server running on http://localhost:${PORT}`);
