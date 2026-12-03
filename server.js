@@ -1,5 +1,6 @@
 // Create constants for required modules
 const express = require('express');
+const path = require('path');
 
 // Create an instance of the express application
 const app = express();
@@ -26,6 +27,14 @@ app.use((req, res, next) => {
 
 // Parse JSON request bodies
 app.use(express.json());
+
+// Serve static lesson images from the public/images folder
+app.use('/images', express.static(path.join(__dirname, 'public/images')));
+
+// Return an error message if the requested image does not exist
+app.use('/images', (req, res) => {
+    res.status(404).send('Image not found');
+});
 
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
