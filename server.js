@@ -1,10 +1,16 @@
 // Create constants for required modules
 const express = require('express');
 const path = require('path');
+const { MongoClient } = require('mongodb');
 
 // Create an instance of the express application
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
+
+// MongoDB connection
+const uri = process.env.MONGODB_URI;
+const client = new MongoClient(uri);
+let db;
 
 // Create a logger middleware that outputs all requests to the server console
 app.use((req, res, next) => {
@@ -42,6 +48,18 @@ app.get('/', (req, res) => {
 });
 
 // Start the server and listen on the specified port, logging a message to the console when the server is running
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+async function startServer() {
+    try {
+        await client.connect();
+        console.log('Connected successfully to MongoDB');
+        db = client.db('webstore');
+
+        app.listen(PORT, () => {
+            console.log(`Server running on http://localhost:${PORT}`);
+        });
+    } catch (e) {
+        console.error('Failed to start server:', e);
+    }
+}
+
+startServer();
