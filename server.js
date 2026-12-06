@@ -80,6 +80,39 @@ app.put('/lessons/:id', async (req, res) => {
     }
 });
 
+// POST route to save a new order to the orders collection
+app.post('/orders', async (req, res) => {
+    try {
+        const { name, phone, lessonIds, spaces } = req.body;
+
+        // Validate name: letters only
+        const nameRegex = /^[A-Za-z\s]+$/;
+        if (!name || !nameRegex.test(name.trim())) {
+            return res.status(400).json({ error: 'Name must contain letters only' });
+        }
+
+        // Validate phone: numbers only
+        const phoneRegex = /^[0-9]+$/;
+        if (!phone || !phoneRegex.test(phone.trim())) {
+            return res.status(400).json({ error: 'Phone number must contain numbers only' });
+        }
+
+        const order = {
+            name: name.trim(),
+            phone: phone.trim(),
+            lessonIds: lessonIds || [],
+            spaces: spaces || 1,
+            createdAt: new Date()
+        };
+
+        const result = await db.collection('orders').insertOne(order);
+        res.status(201).json({ msg: 'success', insertedId: result.insertedId });
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error saving order');
+    }
+});
+
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
     res.send('Backend is running');
