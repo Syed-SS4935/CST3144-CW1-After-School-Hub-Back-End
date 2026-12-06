@@ -113,6 +113,59 @@ app.post('/orders', async (req, res) => {
     }
 });
 
+// GET route to return enrolment number for a lesson (challenge task)
+app.get('/enrolment/:lessonid', async (req, res) => {
+    try {
+        const lessonId = parseInt(req.params.lessonid);
+        if (isNaN(lessonId)) {
+            return res.status(400).send('Invalid lesson ID');
+        }
+
+        const orders = await db.collection('orders').find({
+            lessonIds: lessonId
+        }).toArray();
+
+        let enrolment = 0;
+        for (const order of orders) {
+            enrolment += order.spaces || 0;
+        }
+
+        res.json({ lessonId, enrolment });
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error fetching enrolment');
+    }
+});
+
+// GET route to search lessons across multiple attributes (challenge task)
+app.get('/search', async (req, res) => {
+    try {
+        const query = req.query.q;
+        if (!query) {
+            return res.status(400).send('Search query parameter "q" is required');
+        }
+
+        const searchRegex = new RegExp(query, 'i');
+
+        const results = await db.collection('lessons').find({
+            $or: [
+                { title: searchRegex },
+                { subject: searchRegex },
+                { location: searchRegex },
+                { price: searchRegex },
+                { space: searchRegex },
+                { instructor: searchRegex },
+                { topics: searchRegex }
+            ]
+        }).toArray();
+
+        res.json(results);
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error searching lessons');
+    }
+});
+
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
     res.send('Backend is running');
