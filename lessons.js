@@ -6,12 +6,13 @@ const lessons = [
         description: 'A mathematics course for beginners. Learn the fundamentals of arithmetic, algebra, and geometry.',
         subject: 'STEM',
         instructor: 'Smith',
+        instructorId: 1,
         topics: ['Arithmetic', 'Algebra', 'Geometry', 'Probability', 'Statistics'],
         level: 'Beginner',
         location: 'Liverpool, UK',
         price: 20,
         image: "https://img.icons8.com/ios/100/math.png",
-        space: 25,
+        space: 5,
         rating: 4
     },
     {
@@ -20,12 +21,13 @@ const lessons = [
         description: 'A mathematics course for students who want to build on their basic skills. Topics include advanced algebra, trigonometry, and introductory calculus.',
         subject: 'STEM',
         instructor: 'Chen',
+        instructorId: 2,
         topics: ['Advanced-algebra', 'Trigonometry', 'Precalculus'],
         level: 'Intermediate',
         location: 'Liverpool, UK',
         price: 40,
         image: "https://img.icons8.com/ios/100/math.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
     {
@@ -34,12 +36,13 @@ const lessons = [
         description: 'A physics course exploring the laws of nature. Topics include mechanics, electricity, magnetism, waves, and energy.',
         subject: 'STEM',
         instructor: 'Wilson',
+        instructorId: 3,
         topics: ['Mechanics', 'Electricity', 'Magnetism', 'Waves', 'Energy'],
         level: 'Beginner',
         location: 'Birmingham, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/physics.png",
-        space: 25,
+        space: 5,
         rating: 4
     },
     {
@@ -48,12 +51,13 @@ const lessons = [
         description: 'An intermediate physics course covering thermodynamics, optics, quantum mechanics, and relativity.',
         subject: 'STEM',
         instructor: 'Roberts',
+        instructorId: 4,
         topics: ['Thermodynamics', 'Optics', 'Quantum-mechanics', 'Relativity'],
         level: 'Intermediate',
         location: 'Birmingham, UK',
         price: 45,
         image: "https://img.icons8.com/ios/100/physics.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
     {
@@ -62,12 +66,13 @@ const lessons = [
         description: 'Learn about atoms, elements, compounds, chemical reactions, the periodic table, acids, and bases.',
         subject: 'STEM',
         instructor: 'Okonkwo',
+        instructorId: 5,
         topics: ['Atoms', 'Elements', 'Compounds', 'Reactions', 'Periodic-table', 'Acids-bases'],
         level: 'Beginner',
         location: 'Manchester, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/test-tube.png",
-        space: 25,
+        space: 5,
         rating: 4
     },
     {
@@ -76,12 +81,13 @@ const lessons = [
         description: 'An intermediate chemistry course covering organic chemistry, chemical bonding, thermodynamics, and reaction kinetics.',
         subject: 'STEM',
         instructor: 'Rahman',
+        instructorId: 6,
         topics: ['Organic-chemistry', 'Chemical-bonding', 'Thermodynamics', 'Reaction-kinetics'],
         level: 'Intermediate',
         location: 'Manchester, UK',
         price: 45,
         image: "https://img.icons8.com/ios/100/test-tube.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
     {
@@ -90,12 +96,13 @@ const lessons = [
         description: 'Explore cells, genetics, human anatomy, ecosystems, evolution, and the fundamentals of living organisms.',
         subject: 'STEM',
         instructor: 'Thompson',
+        instructorId: 7,
         topics: ['Cells', 'Genetics', 'Anatomy', 'Ecosystems', 'Evolution'],
         level: 'Beginner',
         location: 'Liverpool, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/biology-book.png",
-        space: 25,
+        space: 5,
         rating: 5
     },
     {
@@ -104,12 +111,13 @@ const lessons = [
         description: 'An advanced biology course covering genetics, genetics, human anatomy, ecosystems, evolution, and the fundamentals of living organisms.',
         subject: 'STEM',
         instructor: 'Nair',
+        instructorId: 8,
         topics: ['Cells', 'Genetics', 'Anatomy', 'Ecosystems', 'Evolution'],
         level: 'Intermediate',
         location: 'Liverpool, UK',
         price: 45,
         image: "https://img.icons8.com/ios/100/biology-book.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
     {
@@ -118,12 +126,13 @@ const lessons = [
         description: 'Learn programming fundamentals, variables, data types, conditional statements, loops, functions, and problem-solving.',
         subject: 'STEM',
         instructor: 'Bennett',
+        instructorId: 9,
         topics: ['Variables', 'Data-types', 'Conditionals', 'Loops', 'Functions', 'Problem-solving'],
         level: 'Beginner',
         location: 'Manchester, UK',
         price: 35,
         image: "https://img.icons8.com/ios/100/code--v1.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -132,12 +141,13 @@ const lessons = [
         description: 'Advanced robotics covering sensors, actuators, microcontrollers, autonomy, and complex robot programming.',
         subject: 'STEM',
         instructor: 'Mendez',
+        instructorId: 10,
         topics: ['Sensors', 'Actuators', 'Microcontrollers', 'Autonomy', 'Robot-programming'],
         level: 'Intermediate',
         location: 'Birmingham, UK',
         price: 50,
         image: "https://img.icons8.com/ios/100/robot-2.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
     {
@@ -146,12 +156,13 @@ const lessons = [
         description: 'Study ancient civilisations, medieval societies, revolutions, world wars, and important historical developments.',
         subject: 'Humanities',
         instructor: 'Wilson',
+        instructorId: 3,
         topics: ['Ancient', 'Medieval', 'Revolutions', 'Wars', 'Modern-history'],
         level: 'Beginner',
         location: 'Birmingham, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/activity-history.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -160,12 +171,13 @@ const lessons = [
         description: 'Improve grammar, vocabulary, spelling, reading comprehension, and written communication.',
         subject: 'Languages',
         instructor: 'Clarke',
+        instructorId: 11,
         topics: ['Grammar', 'Vocabulary', 'Reading', 'Writing', 'Comprehension'],
         level: 'Beginner',
         location: 'London, UK',
         price: 20,
         image: "https://img.icons8.com/color/96/england.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -174,12 +186,13 @@ const lessons = [
         description: 'Learn French pronunciation, everyday vocabulary, basic grammar, sentence construction, and conversational skills.',
         subject: 'Languages',
         instructor: 'Roberts',
+        instructorId: 4,
         topics: ['Pronstraunciation', 'Vocabulary', 'Grammar', 'Conversation'],
         level: 'Beginner',
         location: 'Liverpool, UK',
         price: 30,
         image: "https://img.icons8.com/color/96/france.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -188,12 +201,13 @@ const lessons = [
         description: 'Develop Spanish speaking, listening, reading, and writing skills through vocabulary, grammar, and practical conversations.',
         subject: 'Languages',
         instructor: 'Okonkwo',
+        instructorId: 5,
         topics: ['Speaking', 'Listening', 'Reading', 'Writing', 'Conversation'],
         level: 'Beginner',
         location: 'Manchester, UK',
         price: 30,
         image: "https://img.icons8.com/color/96/spain.png",
-        space: 20,
+        space: 5,
         rating: 5
     },
     {
@@ -202,12 +216,13 @@ const lessons = [
         description: 'Learn budgeting, saving, responsible spending, interest, banking, and the fundamentals of personal finance.',
         subject: 'Business',
         instructor: 'Rahman',
+        instructorId: 6,
         topics: ['Budgeting', 'Saving', 'Interest', 'Banking', 'Personal-finance'],
         level: 'Beginner',
         location: 'Manchester, UK',
         price: 20,
         image: "https://img.icons8.com/ios-filled/100/banknotes.png",
-        space: 20,
+        space: 5,
         rating: 5
     },
     {
@@ -216,12 +231,13 @@ const lessons = [
         description: 'Learn about entrepreneurship, marketing, business operations, management, customer service, and business planning.',
         subject: 'Business',
         instructor: 'Thompson',
+        instructorId: 7,
         topics: ['Entrepreneurship', 'Marketing', 'Operations', 'Management', 'Business-planning'],
         level: 'Intermediate',
         location: 'Birmingham, UK',
         price: 30,
         image: "https://img.icons8.com/ios/100/business--v1.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -230,12 +246,13 @@ const lessons = [
         description: 'Develop artistic skills through sketching, colour theory, shading, perspective, composition, and painting techniques.',
         subject: 'Arts and Literature',
         instructor: 'Nair',
+        instructorId: 8,
         topics: ['Sketching', 'Color-theory', 'Shading', 'Perspective', 'Composition', 'Painting'],
         level: 'Beginner',
         location: 'Liverpool, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/drawing--v2.png",
-        space: 20,
+        space: 5,
         rating: 5
     },
     {
@@ -244,12 +261,13 @@ const lessons = [
         description: 'Develop storytelling skills through character creation, plot development, descriptive writing, dialogue, and poetry.',
         subject: 'Arts and Literature',
         instructor: 'Chen',
+        instructorId: 2,
         topics: ['Characters', 'Plot', 'Dialogue', 'Poetry', 'Editing'],
         level: 'Intermediate',
         location: 'Manchester, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/book-and-pencil.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -258,12 +276,13 @@ const lessons = [
         description: 'Learn musical notation, rhythm, scales, chords, harmony, and the fundamentals of reading and understanding music.',
         subject: 'Music',
         instructor: 'Bennett',
+        instructorId: 9,
         topics: ['Notation', 'Rhythm', 'Scales', 'Chords', 'Harmony'],
         level: 'Beginner',
         location: 'Birmingham, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/apple-music.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -272,12 +291,13 @@ const lessons = [
         description: 'Learn dribbling, passing, shooting, tackling, and teamwork on the pitch.',
         subject: 'Sports',
         instructor: 'Garcia',
+        instructorId: 12,
         topics: ['Dribbling', 'Passing', 'Shooting', 'Tackling', 'Teamwork'],
         level: 'Beginner',
         location: 'London, UK',
         price: 30,
         image: "https://img.icons8.com/ios-filled/100/football2--v1.png",
-        space: 20,
+        space: 5,
         rating: 4
     },
     {
@@ -286,14 +306,16 @@ const lessons = [
         description: 'Master freestyle, backstroke, breaststroke, butterfly, and water safety skills.',
         subject: 'Sports',
         instructor: 'Kelly',
+        instructorId: 13,
         topics: ['Freestyle', 'Backstroke', 'Breaststroke', 'Butterfly', 'Water-safety'],
         level: 'Beginner',
         location: 'Liverpool, UK',
         price: 25,
         image: "https://img.icons8.com/ios/100/swimming.png",
-        space: 15,
+        space: 5,
         rating: 5
     },
 ];
 
 module.exports = lessons;
+

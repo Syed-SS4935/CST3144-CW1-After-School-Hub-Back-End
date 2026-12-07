@@ -44,6 +44,7 @@ app.use('/images', (req, res) => {
 
 // Lesson data synced from frontend lessons.js (all fields: id, title, subject, space, etc.)
 const lessons = require('./lessons');
+const instructors = require('./instructors');
 
 // GET route that returns all lessons as JSON
 app.get('/lessons', async (req, res) => {
@@ -166,6 +167,41 @@ app.get('/search', async (req, res) => {
     }
 });
 
+// GET route to return all instructors (challenge task)
+app.get('/instructors', async (req, res) => {
+    try {
+        const instructorsList = await db.collection('instructors').find({}).toArray();
+        res.json(instructorsList);
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error fetching instructors');
+    }
+});
+
+// GET route to return lessons taught by a specific instructor (challenge task)
+app.get('/instructors/:instructorId/lessons', async (req, res) => {
+    try {
+        const instructorId = parseInt(req.params.instructorId);
+        if (isNaN(instructorId)) {
+            return res.status(400).send('Invalid instructor ID');
+        }
+
+        const instructor = await db.collection('instructors').findOne({ id: instructorId });
+        if (!instructor) {
+            return res.status(404).send('Instructor not found');
+        }
+
+        const instructorLessons = await db.collection('lessons').find({
+            id: { $in: instructor.lessonIds }
+        }).toArray();
+
+        res.json({ instructor, lessons: instructorLessons });
+    } catch (e) {
+        console.error(e);
+        res.status(500).send('Error fetching instructor lessons');
+    }
+});
+
 // Create a route for the root URL that sends a response indicating that the backend is running
 app.get('/', (req, res) => {
     res.send('Backend is running');
@@ -188,6 +224,16 @@ async function startServer() {
         }
         console.log(`Synced ${lessons.length} lessons`);
 
+        // Sync instructors with frontend data (upsert by id)
+        for (const instructor of instructors) {
+            await db.collection('instructors').updateOne(
+                { id: instructor.id },
+                { $set: instructor },
+                { upsert: true }
+            );
+        }
+        console.log(`Synced ${instructors.length} instructors`);
+
         app.listen(PORT, () => {
             console.log(`Server running on http://localhost:${PORT}`);
         });
@@ -197,3 +243,5 @@ async function startServer() {
 }
 
 startServer();
+
+
