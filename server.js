@@ -207,7 +207,17 @@ app.get('/', (req, res) => {
     res.send('Backend is running');
 });
 
-// Start the server and listen on the specified port, logging a message to the console when the server is running
+// Global error-handling middleware (must have 4 parameters)
+app.use((err, req, res, next) => {
+    console.error(`[${new Date().toISOString()}] Error: ${err.message}`);
+    console.error(err.stack);
+    res.status(err.status || 500).json({
+        error: err.message || 'Internal Server Error',
+        status: err.status || 500
+    });
+});
+
+// Start the server and listen on the specified port, logging a message to the server console
 async function startServer() {
     try {
         await client.connect();
