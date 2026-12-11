@@ -42,7 +42,7 @@ app.use('/images', (req, res) => {
     res.status(404).send('Image not found');
 });
 
-// Lesson data synced from frontend lessons.js (all fields: id, title, subject, space, etc.)
+// Lesson and instructor data loaded from local modules (synced to MongoDB on startup)
 const lessons = require('./lessons');
 const instructors = require('./instructors');
 
@@ -224,7 +224,7 @@ async function startServer() {
         console.log('Connected successfully to MongoDB');
         db = client.db('webstore');
 
-        // Sync lessons with frontend data (upsert by id — updates existing, inserts if missing)
+        // Sync lessons with the local lessons data (upsert by id — updates existing, inserts if missing)
         for (const lesson of lessons) {
             await db.collection('lessons').updateOne(
                 { id: lesson.id },
@@ -234,7 +234,7 @@ async function startServer() {
         }
         console.log(`Synced ${lessons.length} lessons`);
 
-        // Sync instructors with frontend data (upsert by id)
+        // Sync instructors with the local instructors data (upsert by id)
         for (const instructor of instructors) {
             await db.collection('instructors').updateOne(
                 { id: instructor.id },

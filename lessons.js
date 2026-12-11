@@ -1,4 +1,4 @@
-// Lesson data synced with frontend assets/lessons.js
+// Lesson data for the After School Hub catalogue
 const lessons = [
     {
         id: 1001,

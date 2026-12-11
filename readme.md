@@ -1,95 +1,37 @@
-# After School Hub
+# After School Hub — Backend
 
-An interactive after-school educational course booking web application built with **Vue.js**, **HTML5**, and **CSS3**. The application allows students and parents to browse after-school lessons, filter and sort courses dynamically, track remaining inventory in real time, manage a shopping cart, and submit validated checkout orders.
+The Express.js + MongoDB REST API that powers the After School Hub frontend. It serves the lesson catalogue, stores customer orders, and exposes instructor and enrolment data.
+
+The Vue.js frontend lives in a separate repository and calls this API over HTTP.
 
 ---
 
 ## Table of Contents
 
-- [After School Hub](#after-school-hub)
+- [After School Hub — Backend](#after-school-hub--backend)
   - [Table of Contents](#table-of-contents)
-  - [Features](#features)
-    - [1. Lesson Catalogue](#1-lesson-catalogue)
-    - [2. Multi-Attribute Sorting](#2-multi-attribute-sorting)
-    - [3. Dynamic Filtering](#3-dynamic-filtering)
-    - [4. Shopping Cart Management](#4-shopping-cart-management)
-    - [5. Checkout \& Validation](#5-checkout--validation)
   - [Technology Stack](#technology-stack)
   - [Project Structure](#project-structure)
   - [Getting Started](#getting-started)
     - [Prerequisites](#prerequisites)
-    - [Running the Application](#running-the-application)
+    - [Environment Variables](#environment-variables)
+    - [Running the Server](#running-the-server)
+  - [API Routes](#api-routes)
+    - [Postman API Routes test](#postman-api-routes-test)
+  - [Database](#database)
+  - [Middleware](#middleware)
+  - [Deployment](#deployment)
   - [Attribution \& Credits](#attribution--credits)
-
----
-
-## Features
-
-### 1. Lesson Catalogue
-
-- **Reactive Rendering:** Lessons are dynamically rendered using Vue's `v-for` directive from `assets/products.js`.
-- **Lesson Information:** Each lesson displays:
-  - Subject and title
-  - Location
-  - Price (GBP £)
-  - Spaces remaining (live calculation: `availableInventory - cartCount`)
-  - Instructor name, difficulty level, and topics covered
-  - Course icon / image and star rating
-- **Inventory Tracking:**
-  - Real-time stock status badge: *"Only X left"* when fewer than 5 spaces remain, or *"All Out"* when 0 spaces remain.
-  - The **"Add to Cart"** button automatically disables when no spaces remain.
-
-### 2. Multi-Attribute Sorting
-
-- Users can sort lessons by any of the following attributes:
-  - **Title**
-  - **Price**
-  - **Spaces (Availability)**
-  - **Subject**
-  - **Location**
-  - **Instructor**
-- Sorting direction can be toggled between:
-  - **Ascending** (A–Z / Low to High)
-  - **Descending** (Z–A / High to Low)
-
-### 3. Dynamic Filtering
-
-- Interactive dropdown filters for **Subject**, **Location**, and **Instructor**.
-- Filter options are reactively extracted from the lesson catalogue (`uniqueSubjects`, `uniqueLocations`, `uniqueInstructors`).
-- Live lesson count display showing matches found.
-- One-click **"Clear Filters"** button when filters are active.
-
-### 4. Shopping Cart Management
-
-- **Cart Button:** Header cart toggle button is disabled when the cart is empty; displays a live badge of total items added.
-- **Cart View:** Dedicated shopping cart screen displaying:
-  - Grouped lesson items with image, title, location, and unit price.
-  - Interactive quantity controls (`+` / `-`) to add or remove individual spaces.
-  - Line subtotal for each lesson and aggregate total price calculation.
-  - Complete removal button to clear all spaces of a specific lesson.
-  - Removing lessons instantly restores available spaces back to the catalogue.
-  - Friendly empty-state display when the cart contains no items.
-
-### 5. Checkout & Validation
-
-- **Integrated Checkout:** Accessible directly from the shopping cart.
-- **Strict Client-side Validation (Regular Expressions):**
-  - **Full Name:** Letters and spaces only (`/^[A-Za-z\s]+$/`).
-  - **Phone Number:** Numbers only (`/^[0-9]+$/`).
-  - Real-time visual feedback indicators (green checkmark for valid inputs, red alert for invalid inputs).
-- **Order Placement:** The **"Place Order"** button remains strictly disabled until valid name and phone values are supplied and the cart is not empty.
-- **Live Order Preview:** Displays an immediate summary of ordered items, total cost, and entered customer details.
-- **Confirmation:** Submitting the order displays an alert confirmation and resets the cart and form state.
 
 ---
 
 ## Technology Stack
 
-- **Front-End Framework:** [Vue.js 2 (v2.7.8)](https://vuejs.org/) (CDN)
-- **Markup & Structure:** HTML5
-- **Styling:** CSS3 (Custom CSS featuring CSS Grid, Flexbox, and sticky positioning)
-- **Icons:** [Font Awesome 5](https://fontawesome.com/) & [Icons8](https://icons8.com/)
-- **Data Source:** Vanilla JavaScript (`products.js`)
+- **Runtime:** Node.js
+- **Web Framework:** [Express.js 5](https://expressjs.com/)
+- **Database Driver:** [MongoDB Node.js driver](https://www.mongodb.com/docs/drivers/node/)
+- **Database:** MongoDB Atlas
+- **Dev Tool:** [nodemon](https://nodemon.io/) (auto-restart on file changes)
 
 ---
 
@@ -97,8 +39,12 @@ An interactive after-school educational course booking web application built wit
 
 ```text
 CST3144-CW1-After-School-Hub-Back-End/
-├── server.js              # Node.js web server
-├── package.json           # Project dependencies
+├── server.js              # Express app: middleware, REST routes, MongoDB connection
+├── lessons.js             # Lesson data (21 lessons) synced to MongoDB on startup
+├── instructors.js         # Instructor data (13 instructors) synced to MongoDB on startup
+├── public/
+│   └── images/            # Lesson images served statically at /images
+├── package.json           # Project dependencies and scripts
 ├── package-lock.json      # Project dependency lock file
 └── readme.md              # Project documentation
 ```
@@ -109,29 +55,111 @@ CST3144-CW1-After-School-Hub-Back-End/
 
 ### Prerequisites
 
-No build step or package installation is required to run the client-side application. A modern web browser (Google Chrome, Firefox, Safari, or Microsoft Edge) is all that is needed.
+- Node.js installed
+- A MongoDB Atlas connection string
 
-### Running the Application
+### Environment Variables
 
-1. **Directly via Browser:**
-   - Double-click `index.html` or right-click and choose **Open with** -> your preferred web browser.
+The server reads configuration from environment variables (no hardcoded fallbacks):
 
-2. **Using a Local Development Server (Recommended):**
-   - **VS Code Live Server:** Right-click `index.html` in VS Code and select **"Open with Live Server"**.
-   - **Node.js `serve` / `http-server`:**
-     ```bash
-     npx serve .
-     ```
-   - **Python:**
-     ```bash
-     python -m http.server 8000
-     ```
-   - Navigate to `http://localhost:8000` (or the port indicated) in your web browser.
+| Variable      | Description                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| `PORT`        | Port the server listens on (Render assigns this automatically in production)                        |
+| `MONGODB_URI` | MongoDB Atlas connection string, e.g. `mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/` |
+
+Example (PowerShell):
+
+```powershell
+$env:PORT="3000"
+$env:MONGODB_URI="mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/"
+```
+
+### Running the Server
+
+```bash
+npm install
+npm start        # runs nodemon server.js
+# or
+npm run dev      # also runs nodemon server.js
+```
+
+On startup the server prints:
+
+```
+Connected successfully to MongoDB
+Synced 21 lessons
+Synced 13 instructors
+Server running on http://localhost:3000
+```
+
+---
+
+## API Routes
+
+| Method | Endpoint | Description | Example Body |
+| -------- | ---------- | ------------- | -------------- |
+| GET | `/lessons` | Returns all lessons as JSON | — |
+| PUT | `/lessons/:id` | Updates any attribute of a lesson by its numeric ID | `{ "space": 4 }` |
+| POST | `/orders` | Saves a new order (validates name = letters only, phone = digits only) | `{ "name": "John Doe", "phone": "07123456789", "lessonIds": [1001], "spaces": 1 }` |
+| GET | `/enrolment/:lessonid` | Returns the number of slots already purchased for a lesson | — |
+| GET | `/search?q=...` | Searches lessons across title, subject, location, price, space, instructor and topics | — |
+| GET | `/instructors` | Returns all instructors (first name, last name, lesson IDs) | — |
+| GET | `/instructors/:instructorId/lessons` | Returns one instructor and the lessons they teach | — |
+
+Lesson images are served at `GET /images/<filename>`; a missing file returns `404 Image not found`.
+
+### Postman API Routes test
+
+| Method | Endpoint | Raw JSON Input |
+| ------- | ------ | ------ |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/lessons` | N/A |
+| PUT | `https://m01039337-after-school-onrender-com.onrender.com/lessons/1001` | { "space": 4 } |
+| POST | `https://m01039337-after-school-onrender-com.onrender.com/orders` | { "name": "John Doe", "phone": "07123456789", "lessonIds": [1001], "spaces": 1 } |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/enrolment/1001` | N/A |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/search?q=math` | N/A |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/instructors` | N/A |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/instructors/1/lessons` | N/A |
+| GET | `https://m01039337-after-school-onrender-com.onrender.com/images/math.png` | N/A |
+
+---
+
+## Database
+
+MongoDB Atlas database `webstore` with three collections:
+
+| Collection | Fields |
+|------------|--------|
+| `lessons` | `id`, `title`, `description`, `subject`, `instructor`, `instructorId`, `topics`, `level`, `location`, `price`, `image`, `space`, `rating` |
+| `orders` | `name`, `phone`, `lessonIds`, `spaces`, `createdAt` |
+| `instructors` | `id`, `firstName`, `lastName`, `lessonIds` |
+
+Lessons and instructors are upserted from `lessons.js` / `instructors.js` on every startup, so the database stays in sync with the source data without creating duplicates.
+
+---
+
+## Middleware
+
+- **Logger** — logs every request as `timestamp - METHOD URL` to the server console.
+- **CORS** — allows cross-origin requests from the frontend (GitHub Pages).
+- **JSON body parser** — `express.json()` populates `req.body` for POST/PUT.
+- **Static files** — serves lesson images from `public/images`.
+- **Error handler** — global 4-parameter middleware returning a JSON error response.
+
+---
+
+## Deployment
+
+Deployed on [Render](https://render.com/):
+
+1. Push this repository to GitHub.
+2. Create a Render Web Service pointing at the repository.
+3. Set `MONGODB_URI` in the Render dashboard (Render provides `PORT` automatically).
+4. Build command: `npm install`; start command: `npm start`.
 
 ---
 
 ## Attribution & Credits
 
-- Coursework coursework specification: Middlesex University Dubai — CST3144 Full Stack Development.
+- Coursework specification: Middlesex University Dubai — CST3144 Full Stack Development.
 - Course subject icons: [Icons8](https://icons8.com/).
 - UI icons and glyphs: [Font Awesome](https://fontawesome.com/).
